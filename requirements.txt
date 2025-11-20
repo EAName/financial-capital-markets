@@ -1,0 +1,17 @@
+pandas>=2.0.0
+numpy>=1.25.0
+scipy>=1.11.0
+matplotlib>=3.8.0
+PyYAML>=6.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Market data providers (choose one or both)
+# Option 1: pandas-datareader (recommended - easier to install)
+pandas-datareader>=0.10.0
+# Option 2: yfinance (alternative)
+# yfinance>=0.2.30
+
+# Development dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0

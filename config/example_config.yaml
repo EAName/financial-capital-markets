@@ -1,0 +1,39 @@
+universe:
+  benchmark: "SPY"  # S&P 500 ETF (works with Stooq)
+  securities:
+    - "AAPL"
+    - "MSFT"
+    - "GOOGL"
+
+data:
+  provider:
+    name: "pandas_datareader"  # or "yfinance" if you prefer
+    source: "stooq"  # Options: "yahoo" (blocked), "stooq" (recommended), "iex", "alpha_vantage"
+    api_key: null  # Required for "iex" or "alpha_vantage" sources
+  macro_provider:
+    name: "fred"
+    api_key: null  # Will be read from FRED_API_KEY environment variable or .env file
+  start_date: "2015-01-01"
+  end_date: "2025-01-01"
+  frequency: "M"
+
+risk_free:
+  source: "fred"
+  series: "DGS3MO"
+  annualize: false
+
+portfolio:
+  weights:
+    AAPL: 0.4
+    MSFT: 0.3
+    GOOGL: 0.3
+
+markowitz:
+  num_points: 40
+  allow_short: false
+
+capm:
+  expected_market_return: 0.08
+
+output:
+  artifacts_dir: "artifacts"
